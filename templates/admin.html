@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Dicionário LIBRAS</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"/>
+</head>
+<body>
+    <main class="container">
+        <hgroup>
+            <h1>Área de Administração</h1>
+            <h2>Gerir Dicionário de LIBRAS</h2>
+        </hgroup>
+
+        <article>
+            <h3>Adicionar Nova Tradução</h3>
+            <form action="/admin" method="post">
+                <div class="grid">
+                    <label for="palavra">
+                        Palavra
+                        <input type="text" id="palavra" name="palavra" placeholder="Ex: feliz" required>
+                    </label>
+                    <label for="url_gif">
+                        URL do GIF
+                        <input type="url" id="url_gif" name="url_gif" placeholder="https://exemplo.com/feliz.gif" required>
+                    </label>
+                </div>
+                <button type="submit">Adicionar ao Dicionário</button>
+            </form>
+        </article>
+
+        <hr>
+
+        <h3>Dicionário Atual</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Palavra</th>
+                    <th colspan="2">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in dicionario %}
+                <tr>
+                    <td>{{ item.palavra }}</td>
+                    <td>
+                        <a href="{{ url_for('edit', id=item.id) }}" role="button" class="contrast">Editar</a>
+                    </td>
+                    <td>
+                        <form action="/delete/{{ item.id }}" method="post" style="margin: 0;">
+                            <button type="submit" class="secondary outline">Apagar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="/">Voltar para o Tradutor</a>
+    </main>
+</body>
+</html>

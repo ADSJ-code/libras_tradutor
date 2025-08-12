@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Tradução</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"/>
+</head>
+<body>
+    <main class="container">
+        <hgroup>
+            <h1>Editar Tradução</h1>
+            <h2>Altere a palavra ou o URL do GIF</h2>
+        </hgroup>
+
+        <form method="post">
+            <div class="grid">
+                <label for="palavra">
+                    Palavra
+                    <input type="text" id="palavra" name="palavra" value="{{ item.palavra }}" required>
+                </label>
+                <label for="url_gif">
+                    URL do GIF
+                    <input type="url" id="url_gif" name="url_gif" value="{{ item.url_gif }}" required>
+                </label>
+            </div>
+            <button type="submit">Salvar Alterações</button>
+        </form>
+        <br>
+        <a href="{{ url_for('admin') }}">Cancelar e Voltar para a Administração</a>
+    </main>
+</body>
+</html>

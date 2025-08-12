@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-g">
+    <title>Tradutor de LIBRAS</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"/>
+</head>
+<body>
+    <main class="container">
+        <hgroup>
+            <h1>Tradutor para LIBRAS</h1>
+            <h2>Digite uma palavra para ver o sinal correspondente</h2>
+        </hgroup>
+
+        <form action="/" method="post">
+            <label for="palavra">Palavra:</label>
+            <input type="text" id="palavra" name="palavra" required>
+            <button type="submit">Traduzir</button>
+        </form>
+
+        {% if traducao is defined and traducao %}
+            <hr>
+            <h3>Resultado para "{{ palavra }}":</h3>
+            <img src="{{ traducao }}" alt="Sinal de {{ palavra }} em LIBRAS" style="max-width: 300px; border-radius: 8px;">
+        {% elif palavra is defined and palavra %}
+            <hr>
+            <p><strong>Desculpe, não foi encontrada uma tradução para "{{ palavra }}".</strong></p>
+        {% endif %}
+
+        <hr>
+        <h2>Dicionário Atual</h2>
+        <ul>
+        {% for item in dicionario %}
+            <li><strong>{{ item.palavra }}</strong></li>
+        {% endfor %}
+        </ul>
+    </main>
+</body>
+</html>
